@@ -1,3 +1,3 @@
 Welcome to the BridgeOfDeath wiki!
 
-<Platform>
+[Platform](https://github.com/TheHolyGrail/BridgeOfDeath/wiki/Javascript-Platform-API-Documentation)
