@@ -14,7 +14,6 @@ Displays a modal dialog with a title, message and buttons
 
 options
 
-* type: one of "alert", "error", "warn", "success".  "alert" is assumed to be the default.
 * title: (string) the alert dialog title
 * message: (string) the alert dialog main content
 * actions: (hash) an array of hash values ```{id, label, onClick}``` representing the dialog buttons
@@ -30,7 +29,7 @@ callback
 example
 
 ```javascript
-  NativeBridge.alert({
+  NativeBridge.dialog({
     title: 'This is the alert dialog title',
     message: 'This is the alert dialog message',
     actions: [{
