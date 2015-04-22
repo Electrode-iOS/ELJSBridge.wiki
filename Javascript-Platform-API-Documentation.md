@@ -1,32 +1,39 @@
 NativeBridge
 ---------------
 
+### Standard API signature
+All API methods accept 2 parameters ```(options, callback)```
+
+The options parameter is an object will contain attributes that are specific to the particular API method.
+
+The callback parameter is a function which will always accept 2 parameters ```function(error, response)```.
+
+If an error occurs, the ```response``` parameter will be ```undefined``` and the ```error``` parameter will contain an object with the ```code``` and ```message``` attributes.  Both of these attributes will be specific to the particular method and will be documented in further detail for each mehthod.
+
+With a success condition, the ```response``` parameter will be the response from the particular API method (and documented in further detail for each method) and the ```error``` parameter will be ```undefined```.
+
+All parameters are required unless they are documented as optional.
+
 ### Methods
-##### navigation
-
-There are no explicit methods to communicate navigation.  The native owner will listen for pushState and replaceState changes in the WebContainer for these events.
-
+#### core API (no namespace)
 
 ##### dialog
 Displays a modal dialog with a title, message and buttons
 
-```NativeBridge.dialog(options, callback)```
-
-options
+***options***
 
 * title: (string) the alert dialog title
 * message: (string) the alert dialog main content
-* actions: (hash) an array of hash values ```{id, label, onClick}``` representing the dialog buttons
-  * id: (string) optional button id for the callback
+* actions: (array) an array of hash values ```{id, label}``` representing the dialog buttons
+  * id: (string) button id for the callback
   * label: (string) the button label
-  * onClick: (function) optional callback method when the button is clicked
 
-callback
+***response***
 ```function(id)``` executed when any button is clicked.  
 
-* id: the id of the button that was clicked
+* id: (string) the id of the button that was clicked
 
-example
+***example***
 
 ```javascript
   NativeBridge.dialog({
@@ -34,18 +41,13 @@ example
     message: 'This is the alert dialog message',
     actions: [{
         id: 'ok',
-        label: 'Ok',
-        onClick: function() {
-            // Ok button was clicked
-        }
+        label: 'Ok'
     }, {
         id: 'cancel',
-        label: 'Cancel',
-        onClick: function() {
-            // Cancel button was clicked
-        }
+        label: 'Cancel'
     }]
-  }, function(id) {
+  }, function(error, id) {
+    // there are no dialog specific errors
     if (id === 'ok') {
         // Ok button was clicked
     } else if (id === 'cancel') {
@@ -57,24 +59,24 @@ example
 ##### share
 Initiates the native share functionality
 
-```NativeBridge.share(options, callback)```
-
-options
+***options***
 
 * message: (string) the share message
-* url: (string) the url to share
+* url: (string, optional) the url to share
 
-callback ```function(shared)``` executed when the share is complete
+***response***
 
-* shared: (boolean) ```true``` if the share was successful and ```false``` otherwise
+boolean value indicating whether the user completed the sharing
 
-example
+FIXME: should we/can we provide an identifier for the application that the messages was shared to?
+
+***example***
 
 ```javascript
 NativeBridge.share({
   message: 'This is the message to be shared',
   url: 'This is the url to be shared'
-}, function(shared) {
+}, function(error, shared) {
   if (shared) {
     // the share was completed
   } else {
@@ -82,3 +84,29 @@ NativeBridge.share({
   }
 });
 ```
+
+#### navigation API ("navigation" namespace)
+
+FIXME: do we want to deal with page transitions here?
+
+##### pushState
+Notification that a new path was pushed into the browsing history.
+
+***options***
+
+* path: (string) The specific URL path that was pushed (addition to browsing history).  It will not begin with a root ```/``` character.
+
+***response***
+
+This is a notification only.  The response will ```undefined```.
+
+***example***
+
+```javascript
+NativeBridge.navigation.pushState({
+  path: 'the/path'
+});
+```
+
+##### replaceState
+Notification that a new path replaced the current path in the browsing history (no addition to browsing history).  The signature will be exactly the same as the ```pushState``` method.
