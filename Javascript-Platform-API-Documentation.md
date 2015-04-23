@@ -14,6 +14,10 @@ With a success condition, the ```response``` parameter will be the response from
 
 All parameters are required unless they are documented as optional.
 
+### Navigation
+
+The web application must explicitly call the animateForward/animateBackward methods whenever the web app chooses to animate browser history changes using native navigation. The native navigation stack will only react to animateForward/animateBackward bridge calls, it will not animate transitions for link clicks (ex: `<a href="/">Click Me</a>`), form submits, or any other special requests.
+
 ### Methods
 #### core API (no namespace)
 
