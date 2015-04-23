@@ -17,6 +17,19 @@ All parameters are required unless they are documented as optional.
 ### Methods
 #### core API (no namespace)
 
+##### updatePageState
+Configure the current page state. 
+
+***options***
+
+* title: (string) The title of the page.
+
+***example***
+
+```javascript
+NativeBridge.updatePageState({title: "Home"});
+```
+
 ##### dialog
 Displays a modal dialog with a title, message and buttons
 
@@ -87,14 +100,8 @@ NativeBridge.share({
 
 #### navigation API ("navigation" namespace)
 
-FIXME: do we want to deal with page transitions here?
-
-##### pushState
-Notification that a new path was pushed into the browsing history.
-
-***options***
-
-* path: (string) The specific URL path that was pushed (addition to browsing history).  It will not begin with a root ```/``` character.
+##### animateForward
+Trigger forward native navigation animation.
 
 ***response***
 
@@ -103,10 +110,18 @@ This is a notification only.  The response will ```undefined```.
 ***example***
 
 ```javascript
-NativeBridge.navigation.pushState({
-  path: 'the/path'
-});
+NativeBridge.navigation.animateForward();
 ```
 
-##### replaceState
-Notification that a new path replaced the current path in the browsing history (no addition to browsing history).  The signature will be exactly the same as the ```pushState``` method.
+##### animateBackward
+Trigger backward native navigation animation.
+
+***response***
+
+This is a notification only.  The response will ```undefined```.
+
+***example***
+
+```javascript
+NativeBridge.navigation.animateBackward();
+```
