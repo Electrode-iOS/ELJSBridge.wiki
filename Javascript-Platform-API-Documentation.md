@@ -14,6 +14,30 @@ With a success condition, the ```response``` parameter will be the response from
 
 All parameters are required unless they are documented as optional.
 
+### Events
+
+##### window.nativeBridgeReady
+
+An optional callback to invoke after the web view has finished loading and the bridge APIs are ready for use.
+
+***example***
+
+```
+// wait for the bridge to be ready
+
+function bridgeReady() {
+  // web view is loaded and bridge is ready for use
+}
+
+if (window.NativeBridge === undefined) {
+  window.nativeBridgeReady = function() {
+    bridgeReady();
+  }
+} else {
+  bridgeReady();
+}
+```
+
 ### Navigation
 
 The web application must explicitly call the animateForward/animateBackward methods whenever the web app chooses to animate browser history changes using native navigation. The native navigation stack will only react to animateForward/animateBackward bridge calls, it will not animate transitions for link clicks (ex: `<a href="/">Click Me</a>`), form submits, or any other special requests.
@@ -105,7 +129,10 @@ NativeBridge.share({
 #### navigation API ("navigation" namespace)
 
 ##### animateForward
-Trigger forward native navigation animation.
+Trigger forward native navigation animation. No other calls to `animateForward()` or `animateBackward()` can be made in the duration of the animation transition.
+
+  there is time for the pop animation to complete and you will not be able to pop anything while it is still in transition
+
 
 ***response***
 
@@ -118,7 +145,7 @@ NativeBridge.navigation.animateForward();
 ```
 
 ##### animateBackward
-Trigger backward native navigation animation.
+Trigger backward native navigation animation. No other calls to `animateForward()` or `animateBackward()` can be made in the duration of the animation transition.
 
 ***response***
 
