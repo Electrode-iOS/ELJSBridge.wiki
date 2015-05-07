@@ -16,7 +16,7 @@ All parameters are required unless they are documented as optional.
 
 ### Events
 
-##### window.nativeBridgeReady
+##### nativeBridgeReady
 
 An optional callback to invoke after the web view has finished loading and the bridge APIs are ready for use.
 
@@ -25,16 +25,16 @@ An optional callback to invoke after the web view has finished loading and the b
 ```
 // wait for the bridge to be ready
 
-function bridgeReady() {
+function bridgeReady(nativeBridge) {
   // web view is loaded and bridge is ready for use
 }
 
 if (window.NativeBridge === undefined) {
-  window.nativeBridgeReady = function() {
-    bridgeReady();
+  window.nativeBridgeReady = function(error, nativeBridge) {
+    bridgeReady(nativeBridge);
   }
 } else {
-  bridgeReady();
+  bridgeReady(nativeBridge);
 }
 ```
 
